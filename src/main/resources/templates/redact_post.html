@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+<header th:insert="blocks/header :: header"></header>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-8">
+                <div class="border rounded-4 p-5 shadow-sm bg-light">
+                    <h1 class="mb-4 text-center" th:text="'Edit Post:'">Edit Post</h1>
+                    <form th:action="@{/blog/{id}/redact(id=${id})}" th:object="${post}" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title</label>
+                            <input type="text" id="title" th:field="*{title}" placeholder="Введите название статьи" class="form-control form-control-lg">
+                            <div th:if="${#fields.hasErrors('title')}" class="text-danger" th:errors="*{title}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="anons" class="form-label">Anons</label>
+                            <input type="text" id="anons" th:field="*{anons}" placeholder="Введите анонс статьи" class="form-control form-control-lg">
+                            <div th:if="${#fields.hasErrors('anons')}" class="text-danger" th:errors="*{anons}"></div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="fullText" class="form-label">Full Text</label>
+                            <textarea id="fullText" th:field="*{fullText}" rows="6" placeholder="Введите полный текст статьи" class="form-control form-control-lg"></textarea>
+                            <div th:if="${#fields.hasErrors('fullText')}" class="text-danger" th:errors="*{fullText}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="imageFile" class="form-label">Image (optional)</label>
+                            <input type="file" id="imageFile" th:field="*{imageFile}" accept="image/*" class="form-control form-control-lg">
+                            <div th:if="${#fields.hasErrors('imageFile')}" class="text-danger" th:errors="*{imageFile}"></div>
+                            <small class="text-muted" th:if="${post.imageUrl != null}">
+                                Current image:
+                                <div th:if="${post.imageUrl != null}" class="mt-2">
+                                    <img th:src="${post.imageUrl}" alt="Current image" class="img-thumbnail" style="max-height: 150px;">
+                                    <input type="hidden" th:field="${post.imageUrl}" />
+                                </div>
+                            </small>
+                            <small class="text-muted" th:if="${post.imageUrl == null}">
+                                No image uploaded yet
+                            </small>
+                        </div>
+
+                        <div class="d-flex justify-content-center gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">Save</button>
+                            <a th:href="@{/blog/{id}(id=${id})}" class="btn btn-secondary btn-lg px-5">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:insert="blocks/footer :: footer"></footer>
+</body>
+</html>

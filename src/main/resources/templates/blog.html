@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <header th:insert="blocks/header :: header"></header>
+
+    <section class="py-5" style="background-color: #ffffff;">
+        <div class="container overflow-hidden">
+            <div class="row gy-5">
+                <div class="col-12" th:each="el, iterStat : ${posts}">
+                    <div class="row align-items-center"
+                         th:classappend="${iterStat.index % 2 == 1} ? ' flex-row-reverse'"
+                         style="
+                        background-color: #f0f1f3; /* светлый бетонный */
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+                        border-radius: 0.5rem;
+                        overflow: hidden;
+                    ">
+
+                        <div class="col-xs-12 col-md-6" style="padding: 0; height: 300px;"> <!-- фиксированная высота -->
+                            <a th:href="'/blog/' + ${el.id}" class="d-block h-100 w-100">
+                                <img th:src="${el.imageUrl}"
+                                     class="img-fluid w-100 h-100"
+                                     style="object-fit: cover; border-radius: 0.5rem;">
+                            </a>
+                        </div>
+
+
+                        <div class="col-xs-12 col-md-6" style="padding: 2rem 2.5rem;">
+                            <p class="text-muted mb-2 small" th:text="${el.last_update}">Date</p>
+                            <h2 class="h3 mb-3" style="color: #222222; font-weight: 600;">
+                                <a class="text-decoration-none"
+                                   th:href="'/blog/' + ${el.id}"
+                                   th:text="${el.title}"
+                                   style="color: inherit;">
+                                    Post Title
+                                </a>
+                            </h2>
+                            <p class="mb-4" th:text="${el.anons}" style="color: #555555; font-size: 1rem; line-height: 1.5;">Anons</p>
+                            <p class="mb-4 small" th:text="'Number of views: ' + ${el.views}" style="color: #888888;">Views</p>
+                            <a class="btn btn-outline-primary btn-sm" th:href="'/blog/' + ${el.id}" target="_self">Read More</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <header th:insert="blocks/footer :: footer"></header>
+</body>
+</html>

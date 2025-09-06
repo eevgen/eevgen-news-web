@@ -1,0 +1,25 @@
+
+    <div th:fragment="header" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+        <div class="d-flex flex-column flex-md-row align-items-center pb-3 mb-4 border-bottom">
+            <div style="margin-left: 15px; margin-top: 10px;">
+                <a th:href="@{/}">
+                    <img src="/images/logo.png" alt="eevgen NEWS Logo" style="height: 40px;">
+                </a>
+            </div>
+            <nav class="d-inline-flex mt-2 mt-md-0 ms-md-auto">
+                <div sec:authorize="isAuthenticated()"
+                     style="display: flex; align-items: center; margin-right: 15px; margin-top: 10px;">
+
+                    <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="/">Main</a>
+                    <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="/blog">Blog</a>
+
+                    <div sec:authorize="hasRole('AUTHOR')" style="display: inline;">
+                        <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="/blog/add">Add Post</a>
+                    </div>
+
+                    <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="/about">About</a>
+                    <a class="me-3 py-2 link-body-emphasis text-decoration-none" href="/profile/me">Your Profile</a>
+                </div>
+            </nav>
+        </div>
+    </div>
