@@ -2,6 +2,7 @@ package com.eevgen.blog.model;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
@@ -15,11 +16,15 @@ public class Post {
     private Long id;
 
     @NotBlank(message = "Please enter a title")
+    @Column(columnDefinition = "TEXT")
+    @Size(max = 255, message = "Title must not exceed 255 characters")
     private String title;
     @NotBlank(message = "Please enter an anons")
+    @Column(columnDefinition = "TEXT")
+    @Size(max = 255, message = "Anons must not exceed 255 characters")
     private String anons;
     @NotBlank(message = "Please enter a description")
-    @Column(name = "full_text")
+    @Column(name = "full_text", columnDefinition = "TEXT")
     private String fullText;
     private int views;
     private LocalDate last_update;

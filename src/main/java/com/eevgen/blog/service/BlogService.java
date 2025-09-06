@@ -128,6 +128,11 @@ public class BlogService {
             return "redact_post";
         }
 
+        if(editedPost.getAnons().length() >= 255) {
+            bindingResult.rejectValue("imageFile", "MultipartNotEmpty", "Please select an image file");
+            return "redact_post";
+        }
+
         if (bindingResult.hasErrors()) {
             model.addAttribute("post", editedPost);
             return "redact_post";

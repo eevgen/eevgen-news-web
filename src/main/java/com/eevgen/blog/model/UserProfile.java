@@ -2,6 +2,7 @@ package com.eevgen.blog.model;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import org.springframework.web.multipart.MultipartFile;
 
 @Entity
@@ -15,9 +16,13 @@ public class UserProfile {
     @OneToOne
     @JoinColumn(name = "user_id")
     private User user;
-    @Column(name = "full_name")
+    @Column(name = "full_name", columnDefinition = "TEXT")
+    @Size(max = 255, message = "Full name must not exceed 255 characters")
     private String fullName;
+    @Column(columnDefinition = "TEXT")
+    @Size(max = 255, message = "Nickname     must not exceed 255 characters")
     private String nickname;
+    @Column(columnDefinition = "TEXT")
     private String bio;
     @Column(name = "image_url")
     private String imageUrl;
